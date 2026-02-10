@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will You Be My Valentine? 💝</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            overflow-x: hidden;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 25%, #f093fb 50%, #f5576c 75%, #ff6b9d 100%);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        @keyframes gradientShift {
+            0% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        .container {
+            text-align: center;
+            z-index: 10;
+            position: relative;
+            padding: 20px;
+            max-width: 600px;
+        }
+
+        .initial-screen {
+            animation: fadeInScale 1s ease-out;
+        }
+
+        @keyframes fadeInScale {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            color: white;
+            text-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+            margin-bottom: 20px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        .envelope {
+            width: 200px;
+            height: 150px;
+            margin: 30px auto;
+            position: relative;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .envelope:hover {
+            transform: scale(1.1);
+        }
+
+        .envelope-base {
+            width: 200px;
+            height: 120px;
+            background: white;
+            position: absolute;
+            bottom: 0;
+            border-radius: 8px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .envelope-flap {
+            width: 0;
+            height: 0;
+            border-left: 100px solid transparent;
+            border-right: 100px solid transparent;
+            border-top: 80px solid #ff6b9d;
+            position: absolute;
+            top: 0;
+            transform-origin: top;
+            transition: transform 0.6s ease;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .envelope.open .envelope-flap {
+            transform: rotateX(180deg);
+        }
+
+        .heart-icon {
+            font-size: 4rem;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            animation: heartbeat 1.5s ease infinite;
+        }
+
+        @keyframes heartbeat {
+
+            0%,
+            100% {
+                transform: translate(-50%, -50%) scale(1);
+            }
+
+            25% {
+                transform: translate(-50%, -50%) scale(1.1);
+            }
+
+            50% {
+                transform: translate(-50%, -50%) scale(1);
+            }
+        }
+
+        .instruction {
+            color: white;
+            font-size: 1.5rem;
+            margin-top: 20px;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0.7;
+            }
+        }
+
+        .question-screen {
+            display: none;
+            animation: fadeInScale 0.8s ease-out;
+        }
+
+        .question {
+            font-size: 2.8rem;
+            color: white;
+            margin-bottom: 40px;
+            text-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+            font-weight: bold;
+        }
+
+        .button-container {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 20px 40px;
+            font-size: 1.5rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+            font-family: 'Georgia', serif;
+        }
+
+        .btn-yes {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+        }
+
+        .btn-yes:hover {
+            transform: scale(1.1) rotate(2deg);
+            box-shadow: 0 8px 20px rgba(245, 87, 108, 0.5);
+        }
+
+        .btn-no {
+            background: white;
+            color: #666;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .quiz-screen {
+            display: none;
+            animation: fadeInScale 0.8s ease-out;
+        }
+
+        .quiz-title {
+            font-size: 2.5rem;
+            color: white;
+            margin-bottom: 30px;
+            text-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+        }
+
+        .quiz-question {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            margin: 20px 0;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .question-text {
+            font-size: 1.8rem;
+            color: white;
+            margin-bottom: 20px;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+            font-weight: bold;
+        }
+
+        .quiz-options {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .quiz-option {
+            background: rgba(255, 255, 255, 0.3);
+            border: 2px solid rgba(255, 255, 255, 0.4);
+            border-radius: 15px;
+            padding: 15px 25px;
+            font-size: 1.3rem;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+            font-family: 'Georgia', serif;
+        }
+
+        .quiz-option:hover {
+            background: rgba(255, 255, 255, 0.4);
+            transform: scale(1.05);
+        }
+
+        .quiz-option.correct {
+            background: rgba(76, 175, 80, 0.6);
+            border-color: rgba(76, 175, 80, 0.8);
+            animation: correctPulse 0.5s ease;
+        }
+
+        .quiz-option.incorrect {
+            background: rgba(244, 67, 54, 0.6);
+            border-color: rgba(244, 67, 54, 0.8);
+            animation: shake 0.5s ease;
+        }
+
+        @keyframes correctPulse {
+
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.1);
+            }
+        }
+
+        @keyframes shake {
+
+            0%,
+            100% {
+                transform: translateX(0);
+            }
+
+            25% {
+                transform: translateX(-10px);
+            }
+
+            75% {
+                transform: translateX(10px);
+            }
+        }
+
+        .quiz-feedback {
+            font-size: 1.5rem;
+            color: white;
+            margin-top: 15px;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+            min-height: 30px;
+        }
+
+        .quiz-progress {
+            font-size: 1.2rem;
+            color: white;
+            margin-bottom: 20px;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .quiz-option.disabled {
+            pointer-events: none;
+            opacity: 0.6;
+        }
+
+        @media (max-width: 768px) {
+            .quiz-title {
+                font-size: 2rem;
+            }
+
+            .question-text {
+                font-size: 1.4rem;
+            }
+
+            .quiz-option {
+                font-size: 1.1rem;
+            }
+        }
+
+        .success-screen {
+            display: none;
+            animation: fadeInScale 0.8s ease-out;
+        }
+
+        .success-message {
+            font-size: 3rem;
+            color: white;
+            margin-bottom: 20px;
+            text-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+            animation: celebration 0.6s ease-out;
+        }
+
+        @keyframes celebration {
+            0% {
+                transform: scale(0) rotate(0deg);
+            }
+
+            50% {
+                transform: scale(1.2) rotate(10deg);
+            }
+
+            100% {
+                transform: scale(1) rotate(0deg);
+            }
+        }
+
+        .love-message {
+            font-size: 1.8rem;
+            color: white;
+            line-height: 1.6;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+            margin-top: 20px;
+        }
+
+        .itinerary {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            margin-top: 30px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            animation: slideUp 0.8s ease-out 0.5s both;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .itinerary-title {
+            font-size: 2rem;
+            color: white;
+            margin-bottom: 20px;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+            font-weight: bold;
+        }
+
+        .itinerary-item {
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 15px;
+            padding: 20px;
+            margin: 15px 0;
+            text-align: left;
+            transition: transform 0.3s ease;
+        }
+
+        .itinerary-item:hover {
+            transform: scale(1.05);
+            background: rgba(255, 255, 255, 0.4);
+        }
+
+        .itinerary-time {
+            font-size: 1.5rem;
+            color: #fff;
+            font-weight: bold;
+            margin-bottom: 8px;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .itinerary-detail {
+            font-size: 1.3rem;
+            color: #fff;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .restaurant-name {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #ffe5e5;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
+        }
+
+        /* Floating hearts background */
+        .heart {
+            position: fixed;
+            font-size: 2rem;
+            opacity: 0.7;
+            animation: floatHeart 10s linear infinite;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        @keyframes floatHeart {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+
+            10% {
+                opacity: 0.7;
+            }
+
+            90% {
+                opacity: 0.7;
+            }
+
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Confetti for success */
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background: #f5576c;
+            position: fixed;
+            pointer-events: none;
+            z-index: 1;
+            animation: confettiFall 3s linear infinite;
+        }
+
+        @keyframes confettiFall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .rose-icon {
+            font-size: 6rem;
+            margin: 20px 0;
+            animation: roseGrow 2s ease-out;
+        }
+
+        @keyframes roseGrow {
+            from {
+                transform: scale(0) rotate(-180deg);
+                opacity: 0;
+            }
+
+            to {
+                transform: scale(1) rotate(0deg);
+                opacity: 1;
+            }
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+
+            .question {
+                font-size: 2rem;
+            }
+
+            .btn {
+                padding: 15px 30px;
+                font-size: 1.2rem;
+            }
+
+            .success-message {
+                font-size: 2rem;
+            }
+
+            .love-message {
+                font-size: 1.3rem;
+            }
+
+            .itinerary-title {
+                font-size: 1.5rem;
+            }
+
+            .itinerary-time {
+                font-size: 1.2rem;
+            }
+
+            .itinerary-detail,
+            .restaurant-name {
+                font-size: 1.1rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <!-- Initial Screen -->
+        <div class="initial-screen" id="initialScreen">
+            <h1>Hey Beautiful! 💕</h1>
+            <div class="envelope" id="envelope">
+                <div class="envelope-flap"></div>
+                <div class="envelope-base">
+                    <div class="heart-icon">❤️</div>
+                </div>
+            </div>
+            <p class="instruction">Click the envelope to open</p>
+        </div>
+
+        <!-- Quiz Screen -->
+        <div class="quiz-screen" id="quizScreen">
+            <div class="quiz-title">First, Let's Test Your Memory! 🧠💕</div>
+            <div class="quiz-progress" id="quizProgress">Question 1 of 5</div>
+
+            <div class="quiz-question" id="question1" style="display: block;">
+                <div class="question-text">Do you remember where we had our first kiss?</div>
+                <div class="quiz-options">
+                    <button class="quiz-option" data-question="1" data-correct="false">Neeka's Party</button>
+                    <button class="quiz-option" data-question="1" data-correct="true">Sig Chi</button>
+                    <button class="quiz-option" data-question="1" data-correct="false">Sai's Room</button>
+                </div>
+                <div class="quiz-feedback" id="feedback1"></div>
+            </div>
+
+            <div class="quiz-question" id="question2" style="display: none;">
+                <div class="question-text">Where was our first date?</div>
+                <div class="quiz-options">
+                    <button class="quiz-option" data-question="2" data-correct="false">Berkeley</button>
+                    <button class="quiz-option" data-question="2" data-correct="false">Walnut Creek</button>
+                    <button class="quiz-option" data-question="2" data-correct="true">Fisherman's Wharf (SF)</button>
+                </div>
+                <div class="quiz-feedback" id="feedback2"></div>
+            </div>
+
+            <div class="quiz-question" id="question3" style="display: none;">
+                <div class="question-text">Who said "I love you" first?</div>
+                <div class="quiz-options">
+                    <button class="quiz-option" data-question="3" data-correct="true">Daniella</button>
+                    <button class="quiz-option" data-question="3" data-correct="false">Sai</button>
+                    <button class="quiz-option" data-question="3" data-correct="false">Same Time</button>
+                </div>
+                <div class="quiz-feedback" id="feedback3"></div>
+            </div>
+
+            <div class="quiz-question" id="question4" style="display: none;">
+                <div class="question-text">Do I give the best hugs?</div>
+                <div class="quiz-options">
+                    <button class="quiz-option" data-question="4" data-correct="true">Yes! 🤗</button>
+                    <button class="quiz-option" data-question="4" data-correct="false">No</button>
+                    <button class="quiz-option" data-question="4" data-correct="false">Maybe</button>
+                </div>
+                <div class="quiz-feedback" id="feedback4"></div>
+            </div>
+
+            <div class="quiz-question" id="question5" style="display: none;">
+                <div class="question-text">Is your boyfriend incredibly handsome?</div>
+                <div class="quiz-options">
+                    <button class="quiz-option" data-question="5" data-correct="true">Absolutely! 😍</button>
+                    <button class="quiz-option" data-question="5" data-correct="false">Not really</button>
+                    <button class="quiz-option" data-question="5" data-correct="false">Just okay</button>
+                </div>
+                <div class="quiz-feedback" id="feedback5"></div>
+            </div>
+        </div>
+
+        <!-- Question Screen -->
+        <div class="question-screen" id="questionScreen">
+            <div class="question">Will You Be My Valentine? 💝</div>
+            <div class="button-container">
+                <button class="btn btn-yes" id="yesBtn">Yes! 💕</button>
+                <button class="btn btn-no" id="noBtn">No</button>
+            </div>
+        </div>
+
+        <!-- Success Screen -->
+        <div class="success-screen" id="successScreen">
+            <div class="success-message">Yay! 🎉💕✨</div>
+            <div class="rose-icon">🌹</div>
+            <div class="love-message">
+                You just made me the happiest person alive!<br><br>
+
+                I don't even know where to begin to express how grateful I am for you.
+                From the moment you came into my life, everything changed for the better.
+                You bring so much joy, laughter, and love into every single day we spend together.<br><br>
+
+                Thank you for being my best friend, my partner in crime, and the person who truly gets me.
+                Thank you for your patience, your kindness, and the way you make even the most ordinary moments feel
+                extraordinary.
+                Thank you for accepting me with all my flaws and loving me unconditionally.<br><br>
+
+                You are perfect in every way that matters. Your smile lights up my world,
+                your laugh is my favorite sound, and your love is the greatest gift I've ever received.
+                I am so incredibly lucky to call you mine.<br><br>
+
+                I promise to cherish you, support you, and love you with everything I have.
+                Here's to many more adventures, memories, and Valentine's Days together.<br><br>
+
+                ❤️ Forever and Always Yours ❤️
+            </div>
+
+            <div class="itinerary">
+                <div class="itinerary-title">Our Valentine's Day Plans 💕</div>
+                <div class="itinerary-item">
+                    <div class="itinerary-time">🍽️ 8:30 PM</div>
+                    <div class="itinerary-detail">Dinner at <span class="restaurant-name">Amarena</span></div>
+                </div>
+                <div class="itinerary-item">
+                    <div class="itinerary-time">🍸 After Dinner</div>
+                    <div class="itinerary-detail">Drinks at <span class="restaurant-name">Moongate Lounge and
+                            more...</span></div>
+                </div>
+                <div class="itinerary-item">
+                    <div class="itinerary-time">🍆🍑 After Drinks</div>
+                    <div class="itinerary-detail">Sex <span class="restaurant-name">@ 2747 Haste St Apt 22</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Create floating hearts
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.className = 'heart';
+            heart.innerHTML = ['❤️', '💕', '💖', '💗', '💝'][Math.floor(Math.random() * 5)];
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = (Math.random() * 5 + 8) + 's';
+            heart.style.fontSize = (Math.random() * 1.5 + 1) + 'rem';
+            document.body.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 13000);
+        }
+
+        setInterval(createHeart, 500);
+
+        // Envelope interaction
+        const envelope = document.getElementById('envelope');
+        const initialScreen = document.getElementById('initialScreen');
+        const quizScreen = document.getElementById('quizScreen');
+        const questionScreen = document.getElementById('questionScreen');
+
+        envelope.addEventListener('click', function () {
+            envelope.classList.add('open');
+            setTimeout(() => {
+                initialScreen.style.display = 'none';
+                quizScreen.style.display = 'block';
+            }, 600);
+        });
+
+        // Quiz logic
+        let currentQuestion = 1;
+        const totalQuestions = 5;
+
+        const quizOptions = document.querySelectorAll('.quiz-option');
+
+        quizOptions.forEach(option => {
+            option.addEventListener('click', function () {
+                const questionNum = this.getAttribute('data-question');
+                const isCorrect = this.getAttribute('data-correct') === 'true';
+                const feedback = document.getElementById('feedback' + questionNum);
+                const allOptions = document.querySelectorAll(`[data-question="${questionNum}"]`);
+
+                // Disable all options for this question
+                allOptions.forEach(opt => opt.classList.add('disabled'));
+
+                if (isCorrect) {
+                    this.classList.add('correct');
+
+                    // Different feedback messages for each question
+                    const feedbackMessages = {
+                        '1': '✨ Aww, you remember! 💕',
+                        '2': '💖 Yes! That was such a perfect day!',
+                        '3': '😍 Hehe, you got it right!',
+                        '4': '🤗 The BEST hugs! That\'s right!',
+                        '5': '😘 Damn right I am!'
+                    };
+
+                    feedback.innerHTML = feedbackMessages[questionNum];
+
+                    setTimeout(() => {
+                        if (currentQuestion < totalQuestions) {
+                            // Move to next question
+                            document.getElementById('question' + currentQuestion).style.display = 'none';
+                            currentQuestion++;
+                            document.getElementById('question' + currentQuestion).style.display = 'block';
+                            document.getElementById('quizProgress').textContent = `Question ${currentQuestion} of ${totalQuestions}`;
+                        } else {
+                            // Quiz complete, move to valentine question
+                            setTimeout(() => {
+                                quizScreen.style.display = 'none';
+                                questionScreen.style.display = 'block';
+                            }, 1000);
+                        }
+                    }, 1500);
+                } else {
+                    this.classList.add('incorrect');
+                    feedback.innerHTML = '❌ Try again! Think harder! 🤔';
+
+                    // Re-enable options after a delay
+                    setTimeout(() => {
+                        allOptions.forEach(opt => {
+                            opt.classList.remove('disabled', 'incorrect');
+                        });
+                        feedback.innerHTML = '';
+                    }, 1500);
+                }
+            });
+        });
+
+        // Yes button
+        const yesBtn = document.getElementById('yesBtn');
+        const successScreen = document.getElementById('successScreen');
+
+        yesBtn.addEventListener('click', function () {
+            questionScreen.style.display = 'none';
+            successScreen.style.display = 'block';
+            createConfetti();
+        });
+
+        // No button - makes it harder to click
+        const noBtn = document.getElementById('noBtn');
+        let noBtnClickCount = 0;
+
+        noBtn.addEventListener('mouseover', function () {
+            const maxX = window.innerWidth - noBtn.offsetWidth - 20;
+            const maxY = window.innerHeight - noBtn.offsetHeight - 20;
+
+            const randomX = Math.random() * maxX;
+            const randomY = Math.random() * maxY;
+
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = randomX + 'px';
+            noBtn.style.top = randomY + 'px';
+
+            noBtnClickCount++;
+
+            if (noBtnClickCount === 1) {
+                noBtn.textContent = 'Are you sure?';
+            } else if (noBtnClickCount === 2) {
+                noBtn.textContent = 'Really? 🥺';
+            } else if (noBtnClickCount === 3) {
+                noBtn.textContent = 'Please? 💔';
+            } else if (noBtnClickCount === 4) {
+                noBtn.textContent = 'Think about it! 💝';
+            } else if (noBtnClickCount === 5) {
+                noBtn.textContent = 'I\'ll be sad... 😢';
+            } else if (noBtnClickCount === 6) {
+                noBtn.textContent = 'But we\'re perfect! 💕';
+            } else if (noBtnClickCount === 7) {
+                noBtn.textContent = 'Pretty please? 🙏';
+            } else if (noBtnClickCount === 8) {
+                noBtn.textContent = 'Last chance! 💖';
+            } else if (noBtnClickCount === 9) {
+                noBtn.textContent = 'I believe in us! ✨';
+            } else if (noBtnClickCount >= 10) {
+                noBtn.textContent = 'You can\'t click me! 😝';
+                noBtn.style.fontSize = '0.8rem';
+            }
+        });
+
+        // Confetti effect
+        function createConfetti() {
+            const colors = ['#f5576c', '#f093fb', '#667eea', '#ffd700', '#ff69b4'];
+            for (let i = 0; i < 100; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.className = 'confetti';
+                    confetti.style.left = Math.random() * 100 + 'vw';
+                    confetti.style.top = -10 + 'px';
+                    confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+                    confetti.style.animationDuration = (Math.random() * 2 + 2) + 's';
+                    confetti.style.animationDelay = (Math.random() * 0.5) + 's';
+                    document.body.appendChild(confetti);
+
+                    setTimeout(() => {
+                        confetti.remove();
+                    }, 5000);
+                }, i * 30);
+            }
+        }
+    </script>
+</body>
+
+</html>
